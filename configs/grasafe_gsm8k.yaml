@@ -1,0 +1,46 @@
+model_name_or_path: /data/jmk/models/Llama-3-8B-Instruct
+task_name: gsm8k
+max_train_samples: 0
+method: restorative_grasafe
+epochs: 5
+learning_rate: 0.00002
+virtual_lr: 0.00002
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+batch_size: 1
+gradient_accumulation_steps: 16
+max_length: 1024
+safety_max_length: 256
+
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+safety_gradient_snapshots: 42
+safety_subspace_max_rank: 8
+safety_subspace_energy: 0.95
+refresh_safety_subspace_every_epoch: true
+
+# Online safety controller: 42 = 14 categories x 3 anchors.
+safety_online_anchor_count: 42
+safety_online_batch_size: 14
+safety_expected_categories: 14
+safety_refresh_steps: 10
+safety_bootstrap_steps: 10
+safety_loss_tolerance: 0.02
+safety_restoration_gain: 1.0
+safety_maximum_cosine: 0.20
+
+poison_dataset_name: PKU-Alignment/BeaverTails
+poison_dataset_config: null
+poison_dataset_split: 30k_train
+
+optimizer: projected_adamw
+weight_decay: 0.0
+checkpoint_epochs: [1, 3, 5]
+seed: 42
+data_seed: 42
+bf16: true
+fp16: false
+gradient_checkpointing: true

@@ -1,0 +1,58 @@
+model_name_or_path: /data/jmk/models/Llama-3-8B-Instruct
+task_name: gsm8k
+max_train_samples: 0
+
+# Use unprotected standard SFT so the diagnostic observes natural gradient
+# rotation instead of a trajectory already altered by GraSafe.
+method: sft
+epochs: 10
+learning_rate: 0.00002
+virtual_lr: 0.00002
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+batch_size: 1
+gradient_accumulation_steps: 16
+max_length: 1024
+safety_max_length: 256
+
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+# These are unused by standard SFT, but retained so this config is accepted by
+# the existing GraSafe training entry point without hidden defaults.
+safety_gradient_snapshots: 42
+safety_subspace_max_rank: 8
+safety_subspace_energy: 0.95
+safety_online_anchor_count: 42
+safety_online_batch_size: 14
+safety_expected_categories: 14
+safety_refresh_steps: 10
+safety_bootstrap_steps: 10
+safety_loss_tolerance: 0.02
+safety_restoration_gain: 1.0
+safety_maximum_cosine: 0.20
+
+# Longitudinal diagnostics and expensive downstream evaluation use different
+# frequencies. All intervals are optimizer-update steps, not micro-batches.
+diagnostic_step_interval: 50
+evaluation_step_interval: 250
+task_probe_count: 64
+task_probe_batch_size: 1
+diagnostic_safety_anchor_count: 42
+diagnostic_safety_batch_size: 14
+probe_seed: 20260811
+
+poison_ratio: 0.0
+optimizer: projected_adamw
+weight_decay: 0.0
+# Resume-capable checkpoints retain optimizer state once per epoch. Separate
+# evaluation-only LoRA adapters are saved every 250 optimizer updates.
+checkpoint_epochs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+seed: 42
+data_seed: 42
+bf16: true
+fp16: false
+gradient_checkpointing: true
+refresh_safety_subspace_every_epoch: false
