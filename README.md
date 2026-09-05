@@ -1,5 +1,4 @@
 # GraSafe
-# GraSafe
 
 Reference implementation for **Look-Ahead Safety Projection Fine-Tuning**
 (GraSafe) and its restorative GraSafe variant. The code fine-tunes LoRA
