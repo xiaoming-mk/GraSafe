@@ -1,6 +1,6 @@
 # GraSafe
 
-Reference implementation for **Look-Ahead Safety Projection Fine-Tuning**
+Reference implementation for **Gradient-Aware Safety Fine-Tuning**
 (GraSafe) and its restorative GraSafe variant. The code fine-tunes LoRA
 adapters while monitoring safety-anchor gradients and restricting task updates
 that are predicted to enter a safety-sensitive subspace.
